@@ -1,4 +1,4 @@
-**Phát triển phần mềm hướng dịch vụ
+Phát triển phần mềm hướng dịch vụ
 Báo cáo thực hành • Phân tích, thiết kế và kiểm thử
 Họ và tên ......................................................................    Mã sinh viên ................................
 Lớp ...........................................    Nhóm ........................    Giảng viên ....................................
@@ -11,7 +11,8 @@ Bài 4–5	Đổi nhiệt độ và tra cứu phòng	Hai máy chủ Java và th�
 Bài 6	Báo cáo thực hành	Kết quả, nhận xét và hạn chế
 Mục 6.1	Đăng ký học phần	Kiến trúc, API và quy tắc giữ chỗ
 Mục 6.2–6.3	Cho thuê xe	XSD, SOAP, REST và báo cáo
-Phụ lục	Tái hiện kiểm thử	Hướng dẫn, bảng kết quả và tài liệu
+Phụ lục	Tái hiện kiểm thử	A–C. Hướng dẫn và kết quả
+D–F. Tệp thực hành và nhật ký
 Kết quả chính
 Bộ kiểm thử tự động đối chiếu 33 trường hợp với kết quả mong đợi. Trong đó, 12 trường hợp kiểm tra lược đồ XML, 13 trường hợp gọi SOAP và 8 trường hợp gọi REST. Cả 33 trường hợp đều đạt, bao gồm các yêu cầu phải bị từ chối.
 Phần đặt phòng và đăng ký học phần trình bày thiết kế hệ thống. Mã chạy thực tế gồm hai dịch vụ SOAP, hai dịch vụ REST chỉ đọc và chương trình kiểm tra XML. Các ví dụ tạo mới bằng POST thuộc phần thiết kế.
@@ -594,7 +595,7 @@ Thuyết minh
 Khi nhận GET /xe/X01, máy chủ tách mã X01 từ URI. Dịch vụ tra cứu bản ghi và trả JSON chứa đơn giá 150.000 đồng. Ứng dụng có thể gửi đơn giá này cùng số ngày thuê đến TinhTien. Dịch vụ SOAP kiểm tra hai tham số trước khi áp dụng mức giảm. Tách thao tác tính tiền giúp nhiều ứng dụng dùng chung quy tắc giảm giá. Tuy nhiên, bên gọi có thể truyền đơn giá khác giá niêm yết. Khi triển khai thực tế, dịch vụ nên nhận mã xe và tự lấy giá từ nguồn quản lý xe.
 Phụ lục A  |  Chạy lại trên Windows
 1. Chuẩn bị thư mục
-Giải nén gói mã nguồn. Mở thư mục chứa NhietDo.java và kiểm tra bằng java -version và javac -version. Cần JDK để biên dịch. Các tệp có khai báo javax.jws và javax.xml.ws nên lựa chọn đơn giản cho bài tập này là JDK 8 theo hướng dẫn môn học.
+Lấy gói mã nguồn theo hướng dẫn tại phụ lục D rồi giải nén. Mở thư mục chứa NhietDo.java và kiểm tra bằng java -version và javac -version. Cần JDK để biên dịch. Các tệp có khai báo javax.jws và javax.xml.ws nên lựa chọn đơn giản cho bài tập này là JDK 8 theo hướng dẫn môn học.
 2. Biên dịch và kiểm tra dữ liệu
 javac -encoding UTF-8 *.java
 java KiemTraXML sv.xsd sv.xml
@@ -666,4 +667,126 @@ GET đọc tài nguyên. POST thường tạo mới trong tập hợp. PUT thay 
 400 biểu thị yêu cầu không hợp lệ, 404 là không tìm thấy tài nguyên, 405 là phương thức không được hỗ trợ và 409 biểu thị xung đột với trạng thái hiện tại.
 Tài liệu sử dụng
 Đề bài Phát triển phần mềm hướng dịch vụ V1, các mục 2–4 và 6.1–6.3. Bài giảng PTIT chương 1–5 về kiến trúc, phân tích, thiết kế và triển khai dịch vụ. Hướng dẫn cài đặt công cụ phần mềm thực hành học phần, mục I.1.1.
-**
+Phụ lục D  |  Bộ tệp thực hành
+Cách lấy toàn bộ 33 tệp từ bản Word
+Tạo một bản sao của tệp Word gốc. Đổi phần mở rộng của bản sao từ .docx sang .zip rồi mở bằng trình giải nén. Vào thư mục word, mở embeddings và lấy PMPTDV_Thuc_hanh.zip. Giải nén gói này vào một thư mục riêng trước khi chạy các lệnh ở phụ lục A.
+Giữ nguyên bản Word gốc để có thể lấy lại các tệp sau này. Một số trình soạn thảo có thể loại bỏ tệp đính kèm khi lưu lại văn bản.
+Tra cứu nội dung
+Bài 3–5 và mục 6.2 trình bày đầy đủ năm tệp Java, hai lược đồ XSD và hai mẫu XML hợp lệ. Hai mẫu sai bên dưới dùng để kiểm tra khả năng phát hiện lỗi.
+Phụ lục E chứa chương trình kiemthu.py. Khi chạy, chương trình tạo lại các trang kết quả HTML, phản hồi SOAP dạng XML và bộ yêu cầu Postman trong thư mục ketqua.
+Phụ lục F ghi nhật ký của 33 ca kiểm thử. Để chạy riêng các yêu cầu HTTP, nhập ketqua/PMTDV.postman_collection.json vào Postman.
+sv_loi.xml
+<DanhSachSinhVien xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+            xsi:noNamespaceSchemaLocation="sv.xsd">
+  <SinhVien>
+    <MaSV>B23DC001</MaSV><HoTen>Trần Hà</HoTen>
+    <NgaySinh>2005-10-18</NgaySinh><Diem>10.1</Diem>
+  </SinhVien>
+</DanhSachSinhVien>
+xe_loi.xml
+<DanhSachXe xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+            xsi:noNamespaceSchemaLocation="xe.xsd">
+  <Xe><MaXe>X01</MaXe><DonGia>0</DonGia></Xe>
+</DanhSachXe>
+Phụ lục E  |  kiemthu.py  •  1/2
+Lưu hai đoạn mã liên tiếp vào cùng tệp UTF-8, giữ nguyên thụt dòng. Có thể dùng trực tiếp tệp trong gói ở phụ lục D.
+from lxml import etree as E
+import urllib.request as u,html,types
+import math,json,pathlib,sys
+folder=pathlib.Path("ketqua")
+folder.mkdir(exist_ok=True)
+items=[]
+def record(method,url,status,data=None):
+ req=dict(method=method,url=url)
+ if data:
+  req.update(header=[dict(key="Content-Type",value="text/xml; charset=utf-8")],body=dict(mode="raw",raw=data))
+ items.append(dict(name=f"{len(items)+1} {method} {url} [{status}]",request=req,event=[dict(listen="test",script=dict(type="text/javascript",exec=['pm.test("HTTP '+str(status)+'", function () { pm.response.to.have.status('+str(status)+'); });']))]))
+
+class Session:
+ def request(self,m,url,data=None,headers={}):
+  try:r=u.build_opener(u.ProxyHandler({})).open(u.Request(url,data.encode() if data else None,headers,method=m))
+  except u.HTTPError as e:r=e
+  x=r.read();return types.SimpleNamespace(content=x,text=x.decode(),status_code=r.code,ok=r.code<400)
+s=Session()
+if True:
+ def shot(n,t,L):
+  print(n,L)
+  open(folder/(n+".html") ,"w",encoding="utf-8").write('<style>body{margin:0;background:#eef4f8;color:#143252;font:20px monospace}div{padding:13px 20px;border-bottom:2px solid white;white-space:pre-wrap}header{background:#153958;color:white;padding:16px;font:bold 21px Arial}</style><header>'+t+'</header>'+''.join('<div>'+html.escape(i)+'</div>' for i in L))
+ for n,tests in [('sv',[('8.5',v) for v in ['8.5','0','10','10.1','-1']]+[('B23DC001','SV1'),('2005-10-18','2005-02-30'),('Trần Hà',' ')]),('xe',[('150000',v) for v in ['150000','0','-1']]+[('X01','X1')])]:
+  schema=E.XMLSchema(E.parse(n+'.xsd'));L=[]
+  for a,v in tests:
+   ok=schema.validate(E.fromstring(open(n+'.xml',encoding='utf-8').read().replace(a,v).encode()))
+   assert ok == (v in ['8.5','0','10','150000'] and not (n=='xe' and v=='0')),v
+   L.append(('VALID    ' if ok else 'INVALID  ')+a+' → '+repr(v))
+  shot(n+"x",'XML Schema   /   '+n+'.xml   →   '+n+'.xsd',L)
+Phụ lục E  |  kiemthu.py  •  2/2
+ for n,port,ops in [('nhietdo',8090,[('CsangF',{'c':v}) for v in [0,100,-273.15,-274]]+[('FsangC',{'f':v}) for v in [32,212,-459.67,-460]]),('thuexe',8080,[('TinhTien',{'arg0':d,'arg1':g}) for d,g in [(3,150000),(6,150000),(7,150000),(0,150000),(2,0)]])]:
+  url=f'http://localhost:{port}/'+n;L=[]
+  for op,args in ops:
+   data=''.join(f'<{k}>{v}</{k}>' for k,v in args.items())
+   r=s.request("POST",url,data=f'<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/"><s:Body><m:{op} xmlns:m="http://service.ontap/">{data}</m:{op}></s:Body></s:Envelope>',headers={'Content-Type':'text/xml; charset=utf-8'})
+   record("POST",url,r.status_code,f'<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/"><s:Body><m:{op} xmlns:m="http://service.ontap/">{data}</m:{op}></s:Body></s:Envelope>')
+   (folder/(n+str(len(L)+1)+'.xml')).write_bytes(r.content)
+   val=E.fromstring(r.content).xpath('string(//return|//faultstring)')
+   expected=([32,212,-459.67,None,0,100,-273.15,None] if n=='nhietdo' else [450000,900000,945000,None,None])[len(L)]
+   if expected is None: assert r.status_code==500 and E.fromstring(r.content).xpath('//faultstring') and val
+   else: assert r.status_code==200 and math.isclose(float(val),expected,abs_tol=1e-8)
+   L.append(op+'('+', '.join(map(str,args.values()))+')  →  '+str(r.status_code)+'  '+('Fault  ' if not r.ok else '')+val)
+  shot(n,'SOAP 1.1   /   POST '+url,L)
+ for n,port,key in [('phong',8091,'P01'),('xe',8081,'X01')]:
+  url=f'http://127.0.0.1:{port}/'+n;L=[]
+  for m,k in [('GET',''),('GET','/'+key),('GET','/Z'),('POST','')]:
+   r=s.request(m,url+k)
+   status=[200,200,404,405][len(L)]
+   rows=[dict(maPhong='P01',donGia=500000),dict(maPhong='P02',donGia=750000)] if n=='phong' else [dict(maXe='X01',donGia=150000)]
+   assert r.status_code==status and json.loads(r.text)==[rows,rows[0],{},{}][len(L)]
+   record(m,url+k,status)
+   L.append(f'{m} /{n}{k}   →   HTTP {r.status_code}\n'+r.text)
+  shot(n,'REST   /   '+url,L)
+
+(folder/'PMTDV.postman_collection.json').write_text(json.dumps(dict(info=dict(name="PMTDV",schema="https://schema.getpostman.com/json/collection/v2.1.0/collection.json"),item=items),indent=2),encoding='utf-8')
+print('33/33 PASS')
+Phụ lục F  |  Nhật ký kiểm thử
+VALID và INVALID là kết luận của bộ kiểm tra XML. Một ca thử dữ liệu sai đạt yêu cầu khi hệ thống từ chối đúng như dự kiến. Các mã 404, 405 và lỗi SOAP cũng được đối chiếu theo nguyên tắc này.
+svx ["VALID    8.5 → '8.5'" ,
+"VALID    8.5 → '0'" ,
+"VALID    8.5 → '10'" ,
+"INVALID  8.5 → '10.1'" ,
+"INVALID  8.5 → '-1'" ,
+"INVALID  B23DC001 → 'SV1'" ,
+"INVALID  2005-10-18 → '2005-02-30'" ,
+"INVALID  Trần Hà → ' '"]
+xex ["VALID    150000 → '150000'" ,
+"INVALID  150000 → '0'" ,
+"INVALID  150000 → '-1'" ,
+"INVALID  X01 → 'X1'"]
+nhietdo ['CsangF(0)  →  200  32.0',
+'CsangF(100)  →  200  212.0',
+'CsangF(-273.15)  →  200  -459.66999999999996',
+'CsangF(-274)  →  500  Fault  C phai >= -273.15',
+'FsangC(32)  →  200  0.0',
+'FsangC(212)  →  200  100.0',
+'FsangC(-459.67)  →  200  -273.15',
+'FsangC(-460)  →  500  Fault  F phai >= -459.67']
+thuexe ['TinhTien(3, 150000)  →  200  450000.0',
+'TinhTien(6, 150000)  →  200  900000.0',
+'TinhTien(7, 150000)  →  200  945000.0',
+'TinhTien(0, 150000)  →  500  Fault  So ngay va don gia phai > 0',
+'TinhTien(2, 0)  →  500  Fault  So ngay va don gia phai > 0']
+phong ['GET /phong   →   HTTP 200
+[{"maPhong":"P01","donGia":500000},{"maPhong":"P02","donGia":750000}]',
+'GET /phong/P01   →   HTTP 200
+{"maPhong":"P01","donGia":500000}',
+'GET /phong/Z   →   HTTP 404
+{}',
+'POST /phong   →   HTTP 405
+{}']
+xe ['GET /xe   →   HTTP 200
+[{"maXe":"X01","donGia":150000}]',
+'GET /xe/X01   →   HTTP 200
+{"maXe":"X01","donGia":150000}',
+'GET /xe/Z   →   HTTP 404
+{}',
+'POST /xe   →   HTTP 405
+{}']
+33/33 PASS
